@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 섬유제조업 보건관리자 복직 &amp; 법령 개정 대시보드</title>
+  <meta name="description" content="2025~2027 산업안전보건법·하위법령 개정사항, 1~12월 연간업무 캘린더, 폭염 체감온도 판정기, 복직 체크리스트 (섬유제조업 500인 이하 맞춤)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 섬유제조업 보건관리자 복직 대시보드" />
+  <meta property="og:description" content="2025~2027 산안법 개정 총정리 · 월별 연간업무 캘린더 · 폭염 31/33℃ 판정기 · 복직 체크리스트" />
+  <meta name="theme-color" content="#2563eb" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --link: #2563eb;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --card-border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .badge-info {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .badge-success {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+    }
+    .badge-warning {
+      background: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .badge-error {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 32%, transparent);
+    }
+    .badge-muted {
+      background: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid color-mix(in srgb, var(--muted-foreground) 25%, transparent);
+    }
+    .surface-tint { background: color-mix(in srgb, var(--primary) 6%, var(--card)); }
+    .surface-warn { background: color-mix(in srgb, var(--warning) 8%, var(--card)); }
+    .surface-err  { background: color-mix(in srgb, var(--error) 8%, var(--card)); }
+    .surface-ok   { background: color-mix(in srgb, var(--success) 8%, var(--card)); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .month-card[data-active="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+      background: color-mix(in srgb, var(--primary) 8%, var(--card));
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('osh_theme_2027');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-4 sm:py-7 space-y-4 sm:space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="badge-info px-2.5 py-0.5 rounded-full font-medium">섬유제조업</span>
+              <span class="badge-muted px-2.5 py-0.5 rounded-full font-medium">2027. 1. 1. 복직 맞춤</span>
+              <span class="badge-success px-2.5 py-0.5 rounded-full font-medium">법제처 기준 · 2026.12.30</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-share" type="button"
+                class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">
+                🔗 공유
+              </button>
+              <button id="btn-theme" type="button" aria-label="테마 전환"
+                class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">
+                🌙
+              </button>
+            </div>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">2027 보건관리자 복직 &amp; 법령 개정 대시보드</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            2025.01 ~ 2026.12 육아휴직 기간 중 개정된 산업안전보건법령과 2027년 시행 예정 사항을 섬유제조 사업장 연간 업무에 맞춰 통합 정리했습니다.
+          </p>
+        </div>
+
+        <!-- Headcount Switcher -->
+        <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">상시근로자 규모 선택 (안전보건 공시 판별)</div>
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-1 bg-[var(--background)] text-xs w-full sm:w-auto">
+            <button id="btn-under500" type="button" class="flex-1 sm:flex-none px-3 py-1.5 rounded-md font-medium transition cursor-pointer">
+              500명 미만 (공시 제외)
+            </button>
+            <button id="btn-exact500" type="button" class="flex-1 sm:flex-none px-3 py-1.5 rounded-md font-medium transition cursor-pointer">
+              정확히 500명 (공시 대상)
+            </button>
+          </div>
+          <p id="headcount-note" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="pt-3 border-t border-[var(--card-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="font-semibold">복직 실무 준비 진행률</span>
+          <span id="progress-label" class="font-mono tabular-nums text-[var(--muted-foreground)]">0 / 0 완료 (0%)</span>
+        </div>
+        <div class="w-full sm:w-72 h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div id="progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-1 shadow-sm">
+        <div class="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+          <span class="truncate">시행 완료 개정</span>
+          <span class="badge-success px-2 py-0.5 rounded-full text-xs shrink-0">현행</span>
+        </div>
+        <div id="kpi-enacted" class="text-xl sm:text-2xl font-bold tabular-nums">6건</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-snug">폭염·위험성평가·밀폐·해임보고 등</p>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-1 shadow-sm">
+        <div class="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+          <span class="truncate">2027 시행 예정</span>
+          <span class="badge-warning px-2 py-0.5 rounded-full text-xs shrink-0">예정</span>
+        </div>
+        <div class="text-xl sm:text-2xl font-bold tabular-nums">4회</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-snug">1/1·1/8·1/28·4/28 순차 시행</p>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-1 shadow-sm">
+        <div class="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+          <span class="truncate">최우선 시행일</span>
+          <span class="badge-error px-2 py-0.5 rounded-full text-xs shrink-0">1. 1.</span>
+        </div>
+        <div class="text-base sm:text-xl font-bold leading-tight pt-0.5">위험성평가 과태료</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-snug">미실시 1천만 / 공유 500만 / 기록 300만</p>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-1 shadow-sm">
+        <div class="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+          <span class="truncate">섬유제조 핵심</span>
+          <span class="badge-info px-2 py-0.5 rounded-full text-xs shrink-0">중점</span>
+        </div>
+        <div class="text-base sm:text-xl font-bold leading-tight pt-0.5">폭염 · 밀폐 · 외국인</div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-snug">염색·건조(31/33℃) · 폐수조 · E-9</p>
+      </div>
+    </section>
+
+    <!-- Main Navigation Tabs (Sticky on mobile) -->
+    <nav class="sticky top-0 z-20 bg-[var(--background)]/95 backdrop-blur py-1.5 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex items-center gap-2 overflow-x-auto whitespace-nowrap no-scrollbar" role="tablist">
+      <button type="button" role="tab" data-tab="calendar" aria-selected="true"
+        class="tab-btn px-3.5 sm:px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+        📅 2027 연간 캘린더
+      </button>
+      <button type="button" role="tab" data-tab="amendments" aria-selected="false"
+        class="tab-btn px-3.5 sm:px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+        ⚖️ 개정사항 총정리
+      </button>
+      <button type="button" role="tab" data-tab="textile" aria-selected="false"
+        class="tab-btn px-3.5 sm:px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+        🏭 섬유제조 &amp; 폭염판정기
+      </button>
+      <button type="button" role="tab" data-tab="checklist" aria-selected="false"
+        class="tab-btn px-3.5 sm:px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-semibold transition cursor-pointer">
+        ✅ 복직 체크리스트
+      </button>
+    </nav>
+
+    <!-- TAB 1: ANNUAL CALENDAR -->
+    <section id="panel-calendar" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="space-y-0.5">
+          <h2 class="text-base font-bold">2027년 월별 보건관리 연간 캘린더</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">월을 누르면 아래에 상세 업무가 표시됩니다.</p>
+        </div>
+        <div id="cal-filters" class="flex flex-wrap gap-1.5 text-xs">
+          <button data-cat="all" class="cal-filter px-2.5 py-1 rounded-md border border-[var(--border)] font-medium cursor-pointer">전체</button>
+          <button data-cat="amendment" class="cal-filter px-2.5 py-1 rounded-md border border-[var(--border)] font-medium cursor-pointer">개정·신규의무</button>
+          <button data-cat="health" class="cal-filter px-2.5 py-1 rounded-md border border-[var(--border)] font-medium cursor-pointer">건강진단·측정</button>
+          <button data-cat="hazard" class="cal-filter px-2.5 py-1 rounded-md border border-[var(--border)] font-medium cursor-pointer">폭염·밀폐·유해물질</button>
+          <button data-cat="admin" class="cal-filter px-2.5 py-1 rounded-md border border-[var(--border)] font-medium cursor-pointer">교육·산보위·행정</button>
+        </div>
+      </div>
+
+      <div id="month-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
+      <div id="month-detail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm scroll-mt-16"></div>
+
+      <!-- Annual Workload Overview -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">분기별 핵심 보건관리 로드맵 (섬유제조업)</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">상시: 배치전검진 · MSDS 현행화 · 수시 위험성평가 · 밀폐공간 3년보존</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-lg border border-[var(--card-border)] p-3 space-y-1.5 bg-[var(--background)]">
+            <div class="font-bold text-[var(--primary)]">1분기 (1~3월) · 복직 &amp; 법령 재정비</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li>재선임 &amp; 대체자 해임보고(14일 내)</li>
+              <li>위험성평가 과태료(1/1) 증빙 점검</li>
+              <li>외국인 기초교육(1/8) 채용 연계</li>
+              <li>1분기 산보위 · 상반기 측정/특검 예약</li>
+            </ul>
+          </div>
+          <div class="rounded-lg border border-[var(--card-border)] p-3 space-y-1.5 bg-[var(--background)]">
+            <div class="font-bold text-[var(--primary)]">2분기 (4~6월) · 측정·과징금·폭염대비</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li>작업중지·과징금(4/28) 대응 절차 정비</li>
+              <li id="q2-disclosure-item" class="hidden text-[var(--warning)] font-medium">안전보건 현황 공시(4/30 마감)</li>
+              <li>상반기 작업환경측정 &amp; 국소배기 점검</li>
+              <li>폭염 온·습도계 비치 및 6월 폭염교육</li>
+            </ul>
+          </div>
+          <div class="rounded-lg border border-[var(--card-border)] p-3 space-y-1.5 bg-[var(--background)]">
+            <div class="font-bold text-[var(--primary)]">3분기 (7~9월) · 폭염·밀폐 집중관리</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li>체감온도 31/33℃ 일일 기록·2시간/20분 휴식</li>
+              <li>염색·건조·폐수처리 밀폐공간 특별점검</li>
+              <li>특수·일반건강진단 실시 및 3분기 산보위</li>
+              <li>하반기 작업환경측정 일정 확정</li>
+            </ul>
+          </div>
+          <div class="rounded-lg border border-[var(--card-border)] p-3 space-y-1.5 bg-[var(--background)]">
+            <div class="font-bold text-[var(--primary)]">4분기 (10~12월) · 사후관리 &amp; 결산</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              <li>하반기 작업환경측정 및 결과 근로자 공유</li>
+              <li>건강진단 유소견자(D1·C1·CN 등) 사후관리</li>
+              <li>정기 위험성평가 실시·공유·3년 보존</li>
+              <li>폭염기록 보관(12/31) · 한파 대비 · 차년도 계획</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AMENDMENTS -->
+    <section id="panel-amendments" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm">
+        <div class="flex flex-wrap gap-1.5 text-xs" id="law-filters">
+          <button data-status="all" class="law-filter px-3 py-1.5 rounded-md border border-[var(--border)] font-medium cursor-pointer">전체</button>
+          <button data-status="enacted" class="law-filter px-3 py-1.5 rounded-md border border-[var(--border)] font-medium cursor-pointer">시행 완료 (2025~2026)</button>
+          <button data-status="upcoming" class="law-filter px-3 py-1.5 rounded-md border border-[var(--border)] font-medium cursor-pointer">2027 시행 예정</button>
+          <button data-status="textile" class="law-filter px-3 py-1.5 rounded-md border border-[var(--border)] font-medium cursor-pointer">섬유제조 핵심</button>
+        </div>
+        <input id="law-search" type="search" placeholder="키워드 검색 (폭염, 과태료, 밀폐, 해임, 외국인)..."
+          class="w-full md:w-72 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+      </div>
+
+      <div id="amendments-list" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 3: TEXTILE SPECIALIZED -->
+    <section id="panel-textile" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-bold">🌡️ 폭염작업 체감온도 법적 조치 판정기</h2>
+              <span class="badge-success px-2 py-0.5 rounded-full text-xs">안전보건규칙 제559·560·562조</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              염색·정련·텐터·건조 공정 작업장의 측정 체감온도(℃)를 조절해 필수 보건조치를 바로 확인하세요.
+            </p>
+          </div>
+          <div id="heat-temp-display" class="text-2xl font-bold font-mono tabular-nums text-[var(--warning)]">33.0℃</div>
+        </div>
+
+        <div class="space-y-2">
+          <input id="heat-slider" type="range" min="26" max="38" step="0.5" value="33"
+            class="w-full accent-[var(--primary)] cursor-pointer h-2" />
+          <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-mono">
+            <span>26℃</span>
+            <span>31℃ (폭염작업)</span>
+            <span>33℃ (2시간/20분)</span>
+            <span>38℃</span>
+          </div>
+        </div>
+
+        <div id="heat-result" class="rounded-lg border p-4 space-y-2 text-xs sm:text-sm"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">1. 염색·정련·건조 공정 (고열·다습·폭염)</h3>
+            <span class="badge-error px-2 py-0.5 rounded-full text-xs shrink-0">최우선 개정</span>
+          </div>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong class="text-[var(--foreground)]">온·습도계 상시 비치</strong>: 보일러·염색기·텐터기 주변 작업장소에 측정기기 상시 구비</li>
+            <li><strong class="text-[var(--foreground)]">체감온도 일일 기록·보관</strong>: 폭염작업 일자별 체감온도와 조치사항 기록 후 <strong class="text-[var(--foreground)]">해당 연도 12.31.까지 보관</strong></li>
+            <li><strong class="text-[var(--foreground)]">체감온도 33℃ 이상</strong>: 매 2시간 이내 20분 이상 휴식 부여(불가 시 개인용 냉방·통풍장치 또는 보냉장구 지급·착용)</li>
+            <li><strong class="text-[var(--foreground)]">응급 대응</strong>: 열사병 의심 시 관할 소방관서(119) 지체 없이 신고 + 소금·음료수 충분 비치</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">2. 방적·직조·가공 공정 (소음·면분진·화학물질)</h3>
+            <span class="badge-info px-2 py-0.5 rounded-full text-xs shrink-0">상시 중점</span>
+          </div>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong class="text-[var(--foreground)]">건강관리카드 신규 대상 확인</strong>: 섬유 방축·수지가공 등에 <strong class="text-[var(--foreground)]">포름알데히드</strong>(1년 이상) 취급 이력이 있는 근로자는 신규 발급 대상</li>
+            <li><strong class="text-[var(--foreground)]">소음·분진 관리</strong>: 직기·방적기 소음(청력보존프로그램, 특수검진, 귀마개 착용) 및 면·섬유분진(호흡기보호프로그램, 국소배기 제어풍속 점검)</li>
+            <li><strong class="text-[var(--foreground)]">특수건강진단 예약</strong>: 검진기관 전문의 인력기준(연간 1만 3천 명당 추가) 정비에 따라 하반기 몰림 방지를 위해 상반기 조기 예약 권장</li>
+            <li><strong class="text-[var(--foreground)]">작업환경측정(연 2회)</strong>: 염료·조제·유기용제·분진·소음 누락 공정 없는지 MSDS와 교차 확인</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">3. 폐수처리장·염색조·집수조 (밀폐공간 질식예방)</h3>
+            <span class="badge-warning px-2 py-0.5 rounded-full text-xs shrink-0">2025.12 강화</span>
+          </div>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong class="text-[var(--foreground)]">측정장비 지급 명문화</strong>: 산소·황화수소 등 유해가스 측정·평가자에게 장비 지급 필수(안전보건규칙 제619조의2)</li>
+            <li><strong class="text-[var(--foreground)]">측정·평가 결과 3년 보존 신설</strong>: 측정자 성명·일시·장소·결과(영상기록 포함)를 3년간 보관하는 양식 구비</li>
+            <li><strong class="text-[var(--foreground)]">감시인 119 즉시 신고</strong>: 이상 발생 시 지체 없이 관할 소방관서 신고·협조 조치 후 사업주·관리감독자 보고(제623조)</li>
+            <li><strong class="text-[var(--foreground)]">사전 주지 + 숙지확인·교육</strong>: 위험성·비상연락처·대피용 기구 위치/사용법을 알리고 <strong class="text-[var(--foreground)]">숙지 여부 확인</strong> 필수(제641조)</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">4. 외국인근로자·협력사 &amp; 거버넌스</h3>
+            <span class="badge-warning px-2 py-0.5 rounded-full text-xs shrink-0">2027 시행예정</span>
+          </div>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong class="text-[var(--foreground)]">외국인근로자 기초안전보건교육 (2027.1.8. 시행예정)</strong>: E-9 등 외국인 채용 시 공단/지정기관 교육 이수 필수(미이행 시 500만 원 이하 과태료)</li>
+            <li><strong class="text-[var(--foreground)]">위험성평가 참여·공유 (과태료 2027.1.1.)</strong>: 다국어 TBM·게시물 활용으로 외국인 포함 전 근로자 공유 증빙 확보</li>
+            <li><strong class="text-[var(--foreground)]">명예산업안전감독관 (2026.8.1. 시행)</strong>: 근로자대표 추천 시 위촉 의무, 노동감독관 감독 시 참여 의무화</li>
+            <li><strong class="text-[var(--foreground)]">작업중지 요구권·과징금 (2027.4.28. 시행예정)</strong>: 급박한 위험·우려 시 작업중지 요구 대응 절차(수급인 포함) 마련</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHECKLIST -->
+    <section id="panel-checklist" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div>
+          <h2 class="text-base font-bold">복직 단계별 실무 점검 체크리스트</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">항목을 체크하면 상단 진행률에 반영되며 이 기기 브라우저에 자동 저장됩니다.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="btn-copy-checklist" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium hover:border-[var(--primary)] cursor-pointer">
+            📋 진행현황 복사
+          </button>
+          <button id="btn-reset-checklist" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-medium hover:border-[var(--error)] hover:text-[var(--error)] cursor-pointer">
+            초기화
+          </button>
+        </div>
+      </div>
+
+      <div id="checklist-groups" class="space-y-4"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+      <div>
+        출처: 법제처 국가법령정보센터 · 2025.01.01 ~ 2026.12.30 현행 시행본 및 2027년 공포 시행예정본 기준
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=001766" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">산안법</a>
+        <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=003786" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">시행령</a>
+        <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=007364" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">시행규칙</a>
+        <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=007363" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">안전보건규칙</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const AMENDMENTS = [
+      {
+        id: 'law-heat',
+        title: '폭염·한파 보건조치 전면 의무화',
+        status: 'enacted',
+        date: '2025. 6. 1. / 7. 17. / 12. 1.',
+        law: '법 제39조제1항제7호 · 안전보건규칙 제558~562·566·571조',
+        textile: true,
+        summary: '체감온도 31℃ 이상 폭염작업 조치 및 33℃ 이상 매 2시간 20분 휴식·온습도계·일자별 기록(연말 보관)·119 신고 의무화',
+        beforeAfter: '기존: 고온·저온 일반적 휴식 권고 수준 → 개정: 체감온도 31℃ 이상 폭염작업 정의, 33℃ 이상 매 2시간 이내 20분 이상 휴식(예외: 개인 냉방/보냉장구), 온·습도계 비치, 일자별 체감온도·조치 기록(해당 연도 12.31.까지 보관), 열사병 의심 시 관할 소방관서 지체 없이 신고',
+        penalty: '보건조치(법 제39조) 위반 시 5년 이하 징역 또는 5천만 원 이하 벌금(사망 시 가중)',
+        tip: '염색·정련·텐터·건조 공정은 여름철 체감온도 33℃를 쉽게 초과합니다. 하절기 전 온·습도계 설치와 일일 기록 대장을 세팅하세요.'
+      },
+      {
+        id: 'law-ra-rule',
+        title: '위험성평가 절차 법령 상향 & 참여·공유 강화',
+        status: 'enacted',
+        date: '2026. 6. 1. 시행',
+        law: '법 제36조 · 시행규칙 제37조~제37조의4',
+        textile: true,
+        summary: '고시 수준이던 위험성평가 방법·절차·시기를 시행규칙으로 상향하고, 근로자 순회점검 참여·근로자대표 참여(요구 시)·실시 전후 공유를 의무화',
+        beforeAfter: '기존: 고시 위임, 결과·조치 3년 보존 → 개정: 최초(작업 전)·정기(연 1회)·수시평가 명문화, 순회점검 원칙 참여, 근로자대표 요구 시 참여, 실시 전(일정)·실시 후(유해위험요인·결정·개선대책 및 이행결과) 근로자 공유, 3년 보존',
+        penalty: '과태료는 2027. 1. 1.부터 시행 (아래 시행예정 카드 참조)',
+        tip: '섬유공정 소음·분진·염료·고열·근골격계 요인 평가 시 근로자 순회점검 서명부와 실시 전/후 게시·TBM 공유 증빙을 함께 보관하세요.'
+      },
+      {
+        id: 'law-ra-fine',
+        title: '위험성평가 위반 과태료 신설',
+        status: 'upcoming',
+        date: '2027. 1. 1. 시행 예정',
+        law: '법 제175조제4항·제5항·제6항 (법률 제21374호)',
+        textile: true,
+        summary: '복직 당일부터 위험성평가 미실시, 참여·공유 의무 위반, 결과 미기록·미보존에 직접 과태료 부과 가능',
+        beforeAfter: '기존: 위험성평가 자체 미실시에 대한 직접 과태료 규정 없음 → 신설: 미실시 1천만 원 이하 / 근로자·근로자대표 참여 또는 공유 위반 500만 원 이하 / 결과 미기록·미보존 300만 원 이하',
+        penalty: '최대 1천만 원 이하 과태료 (위반 유형별 300만~1천만 원)',
+        tip: '복직 첫 주에 2026년 위험성평가 서류의 "참여 증빙·공유 증빙·3년 보존철" 누락 여부를 가장 먼저 점검하세요.'
+      },
+      {
+        id: 'law-confined',
+        title: '밀폐공간 측정장비 지급·3년 보존·신고·교육 강화',
+        status: 'enacted',
+        date: '2025. 12. 1. 시행',
+        law: '안전보건규칙 제619조의2 · 제623조 · 제641조',
+        textile: true,
+        summary: '측정장비 지급 명시, 산소·유해가스 측정결과 3년 보존 신설, 감시인 관할 소방관서 즉시 신고 및 작업 전 숙지확인·교육 의무화',
+        beforeAfter: '기존: 측정평가자 지정(장비지급·기록보존 미명시), 관리감독자 보고 중심 → 개정: 측정장비 지급 의무, 측정자·일시·장소·결과(영상기록 포함) 3년 보존, 감시인 이상 시 관할 소방관서 지체 없이 신고, 사전 주지 후 숙지 여부 확인 및 교육',
+        penalty: '보건조치 위반 처벌 대상 (질식 사망재해 시 중대재해처벌법 병행 위험)',
+        tip: '섬유공장의 폐수처리장·집수조·염색조·저장탱크 청소/점검 작업허가서에 "측정결과 3년 보존"과 "숙지확인 서명" 칸을 추가하세요.'
+      },
+      {
+        id: 'law-dismissal',
+        title: '보건관리자·산업보건의 해임(위탁해지) 보고 의무 신설',
+        status: 'enacted',
+        date: '2025. 4. 29. 시행',
+        law: '시행령 제20조제3항·제16조제7항·제29조제4항 · 시행규칙 제11조·제23조',
+        textile: true,
+        summary: '보건관리자·산업보건의 해임/해촉 또는 보건관리전문기관 위탁 해지 시 14일 이내 관할 노동관서에 보고서 제출 의무화',
+        beforeAfter: '기존: 선임·변경(위탁·변경) 보고만 규정 → 신설: 해임·해촉·위탁해지일로부터 14일 이내 별지 제3호의2서식(해임 등 보고서) 제출',
+        penalty: '선임·보고 관련 행정 관리 대상 (미보고 시 지도·점검 지적)',
+        tip: '육아휴직 대체 인력이 해임되거나 전문기관 위탁을 해지하고 복직·재선임되는 경우, 선임 보고와 해임(해지) 보고 둘 다 14일 내 접수되었는지 확인하세요.'
+      },
+      {
+        id: 'law-edu-card',
+        title: '안전보건교육 내용 강화 & 건강관리카드 대상 확대',
+        status: 'enacted',
+        date: '2025. 6. 1. / 2026. 1. 1. 시행',
+        law: '시행규칙 제27조·별표 (고용노동부령 제443호) · 시행령 제117조',
+        textile: true,
+        summary: '정기·관리감독자 교육에 폭염·한파 응급조치 및 화재·폭발 대피 내용 강화, 포름알데히드 등 4종 유해물질 건강관리카드 대상 추가',
+        beforeAfter: '교육: 폭염·한파작업 응급조치, 화재·폭발 대피 내용 강화 / 건강관리카드: 1,2-디클로로프로판(2년↑), 1,3-부타디엔·포름알데히드·산화에틸렌(1년↑) 취급자 추가 및 사후검진 민감정보 처리 근거 명확화',
+        penalty: '안전보건교육 미실시 시 과태료 대상',
+        tip: '섬유 수지·방축가공 공정에서 포름알데히드 취급 이력이 있는지 확인하고, 사내 정기교육 슬라이드에 폭염·화재 대피 내용을 반영하세요.'
+      },
+      {
+        id: 'law-foreign',
+        title: '외국인근로자 기초안전보건교육 신설',
+        status: 'upcoming',
+        date: '2027. 1. 8. 시행 예정',
+        law: '법 제31조의2 · 제33조 · 제175조 (법률 제21853호)',
+        textile: true,
+        summary: '외국인근로자 채용 시 공단 또는 지정 교육기관의 기초안전보건교육 이수 의무 신설',
+        beforeAfter: '기존: 건설업 기초안전보건교육만 별도 규정 → 신설: 외국인근로자 채용 시 기초안전보건교육 이수 의무(사전 이수·취업교육 등 일부/전부 면제 가능)',
+        penalty: '미이행 시 500만 원 이하 과태료 (법 제175조제5항제1호)',
+        tip: '섬유제조업은 외국인근로자(E-9 등) 비중이 높습니다. 인사팀과 협의해 2027.1.8. 이후 신규 채용 외국인 입사 체크리스트에 이수증 확인을 추가하세요.'
+      },
+      {
+        id: 'law-disclosure',
+        title: '안전보건 현황 공시 제도 신설 (500명 이상)',
+        status: 'enacted',
+        date: '2026. 8. 1. 시행',
+        law: '법 제10조의2 · 시행령 제12조의2 · 시행규칙 제8조의2',
+        textile: false,
+        summary: '상시근로자 500명 이상 사업주·공공기관 등은 매년 4월 30일까지 안전보건관리체제·산재현황·활동실적/계획·투자 등을 공시',
+        beforeAfter: '신설: 500명 이상 사업주 매년 4월 30일까지 대표자 확인 후 고용노동부 지정 홈페이지 공시 (도급인은 관계수급인 사망 현황 포함)',
+        penalty: '미공시 시 1천만 원 이하 과태료 (법 제175조제4항제1호의2)',
+        tip: '상시근로자 500명 미만이면 의무 제외이나, 정확히 500명 이상에 해당하거나 인원 증가로 500명에 도달하면 매년 4월 30일 공시 대상이 됩니다.'
+      },
+      {
+        id: 'law-honor-invest',
+        title: '명예산업안전감독관·원인조사·재해조사보고서 공개 확대',
+        status: 'enacted',
+        date: '2026. 6. 1. / 7. 28. / 8. 1. / 12. 8.',
+        law: '법 제23조·제49조·제56조·제56조의2 · 시행령 제32·50조 · 시행규칙 제23조의2·제71조의2',
+        textile: false,
+        summary: '근로자대표 추천 명예산업안전감독관 위촉·감독 참여 의무화, 질식·중독·화학물질 누출·폭염 등 산재 원인조사 확대 및 보고서 공개',
+        beforeAfter: '명예감독관: 임의 위촉 → 추천 시 의무 위촉 & 노동감독관 감독 참여 의무화 / 원인조사: 중대재해 한정 → 화재·폭발·질식·중독·화학물질 누출·폭염 등 확대 & 1년 내 2회 이상 발생 시 안전보건개선계획 명령 / 재해조사보고서 공개 신설 / 근로감독관→노동감독관 명칭 변경',
+        penalty: '현장 훼손·공단/전문가 원인조사 방해 시 형사처벌 (법 제170조)',
+        tip: '화재·폭발·화학물질 누출·질식·폭염 사고는 중대재해가 아니어도 원인조사·보고서 공개 대상이 될 수 있으므로 사고 초동대응과 문서 관리를 강화하세요.'
+      },
+      {
+        id: 'law-reward',
+        title: '산업안전보건법령 위반 신고자 포상금 제도 신설',
+        status: 'upcoming',
+        date: '2027. 1. 28. 시행 예정',
+        law: '법 제158조의2 · 제7조의2 (법률 제22122호)',
+        textile: false,
+        summary: '산안법령 위반 사실을 신고한 사람에게 예산 범위 내 포상금 지급 근거 신설 및 안전한일터위원회 설치',
+        beforeAfter: '신설: 법령 위반 신고자 포상금 지급 근거 마련(지급 기준·절차는 대통령령 위임)',
+        penalty: '신고 증가에 따른 불시 감독 및 과태료·사법처리 리스크 확대',
+        tip: '보호구 지급·MSDS 게시·폭염 휴식·밀폐공간 측정기록 등 현장 기본 수칙의 형식적 누락이 외부 신고로 이어지지 않도록 상시 점검이 중요합니다.'
+      },
+      {
+        id: 'law-stop-surcharge',
+        title: '안전·보건조치 위반 과징금 & 작업중지권 확대',
+        status: 'upcoming',
+        date: '2027. 4. 28. 시행 예정',
+        law: '법 제51·52·53·55·161조의2·169조 (법률 제22122호)',
+        textile: true,
+        summary: '보건조치 등 위반으로 1년간 3명 이상 사망 시 영업이익 5% 이내 과징금 신설 + 근로자·대표·수급인의 작업중지 요구권 확대',
+        beforeAfter: '과징금 신설: 제38·39·63조 위반으로 1년간 3명 이상 사망 시 영업이익 5% 이내(산정곤란·30억 미만 등 30억 이내) / 작업중지: 급박한 위험 "우려" 포함, 근로자·근로자대표·명예감독관 요구권 신설(수급인→도급인 직접 요구 가능), 불리한 처우 시 처벌 및 노동위 구제 신청 신설',
+        penalty: '영업이익 5% 이내(또는 30억 원 이내) 과징금 / 작업중지 불리한 처우 시 형사처벌',
+        tip: '고열·질식·화학물질 누출 우려 시 현장 작업중지 요구 접수 및 조치 완료 후 재개 절차를 사내 규정으로 정비해 두세요.'
+      }
+    ];
+
+    const MONTHS = [
+      {
+        m: 1, name: '1월', badge: '복직 & 과태료',
+        tasks: [
+          { cat: 'amendment', tag: '2027.1.1 시행', title: '위험성평가 과태료 시행 대응 — 전년도 기록·참여·공유 증빙 일제 점검', detail: '미실시(1천만)·참여/공유 위반(500만)·미보존(300만) 과태료 시행. 2026년 평가서에 순회점검 참여자 명단 및 근로자 공유 증빙이 있는지 즉시 확인.' },
+          { cat: 'amendment', tag: '2027.1.8 시행', title: '외국인근로자 기초안전보건교육 채용 프로세스 반영', detail: '1/8 이후 신규 채용 외국인근로자 입사 전 공단·지정기관 기초안전보건교육 이수 여부 확인 절차 수립(인사팀 협업).' },
+          { cat: 'admin', tag: '14일 이내', title: '보건관리자 재선임 보고 및 대체자 해임(위탁해지) 보고 확인', detail: '2025.4.29. 신설 규정: 대체 보건관리자 해임 또는 위탁 해지일로부터 14일 이내 별지 제3호의2서식 제출 확인 + 본인 보수교육 주기 확인.' },
+          { cat: 'admin', tag: '연초 계획', title: '2027년 연간 보건관리계획 수립 및 안전보건교육 자료 개정 반영', detail: '정기·관리감독자 교육자료에 폭염·한파 응급조치 및 화재·폭발 대피 내용 반영 확인(2025.6.1. 시행).' },
+          { cat: 'amendment', tag: '2027.1.28 시행', title: '법령 위반 신고 포상금 제도 시행 대비 현장 기본수칙 점검', detail: 'MSDS 게시, 보호구(귀마개·방진마스크) 지급대장, 휴게시설 관리상태 등 기초 컴플라이언스 사전 점검.' }
+        ]
+      },
+      {
+        m: 2, name: '2월', badge: '측정·검진 계약',
+        tasks: [
+          { cat: 'health', tag: '조기 예약', title: '2027년 작업환경측정(상·하반기) 및 특수건강진단 기관 선정·예약', detail: '특수건강진단기관 인력기준(1만 3천 명당 전문의 추가) 정비로 성수기 예약 혼잡 가능. 섬유공정 유해인자(소음·면분진·유기화합물·야간작업 등) 목록 확정.' },
+          { cat: 'hazard', tag: '화학물질', title: '염료·조제·가공제 MSDS 전수 현행화 & 건강관리카드 대상자 확인', detail: '신규/변경 염료 MSDS 비치·경고표지 점검. 포름알데히드(방축·수지가공 등) 1년 이상 취급 이력자 건강관리카드 신규 대상 확인.' },
+          { cat: 'hazard', tag: '한파관리', title: '동절기 한파작업 보건조치 및 야외·비난방 구역 점검', detail: '법 제39조제1항제7호 한파 건강장해 예방(방한장구·따뜻한 물·휴게공간 난방 점검).' }
+        ]
+      },
+      {
+        m: 3, name: '3월', badge: '1분기 산보위',
+        tasks: [
+          { cat: 'admin', tag: '분기 정기', title: '1분기 산업안전보건위원회 개최 (또는 노사협의체)', detail: '연간 보건관리계획, 위험성평가 일정, 작업환경측정·건강진단 일정 심의·의결 및 회의록 작성·공유.' },
+          { cat: 'health', tag: '상반기 준비', title: '상반기 작업환경측정 예비조사 (공정·취급물질 확인)', detail: '방적·직조·염색·가공·보일러 등 측정 대상 유해인자 및 근로자 노출 현황 측정기관과 사전 협의.' },
+          { cat: 'hazard', tag: '설비 점검', title: '국소배기장치(염색조·분진포집) 제어풍속 및 자체검사 점검', detail: '안전보건규칙 제454·500조 등 기준 제어풍속(가스 0.5m/s, 입자 1.0m/s 등) 유지 상태 확인.' }
+        ]
+      },
+      {
+        m: 4, name: '4월', badge: '과징금·작업중지',
+        tasks: [
+          { cat: 'amendment', tag: '2027.4.28 시행', title: '작업중지 요구권 확대 & 보건조치 위반 과징금 대비 절차 정비', detail: '급박한 위험·우려 시 근로자·대표·수급인의 작업중지 요구 접수→조치→재개 매뉴얼 정비 및 관리자 불리한 처우 금지 교육.' },
+          { cat: 'amendment', tag: '500명 이상 시', title: '안전보건 현황 공시 완료 (매년 4월 30일 마감)', detail: '상시근로자 500명 이상 사업장만 해당: 대표자 확인 후 고용노동부 지정 홈페이지 공시(미공시 시 1천만 원 이하 과태료).', only500: true },
+          { cat: 'health', tag: '상반기 실시', title: '상반기 작업환경측정 실시 (1~6월 중)', detail: '측정 입회 및 섬유공정 정상 가동 조건 확인. 결과 수령 후 30일 이내 지방노동관서 제출 및 근로자 설명회·게시.' },
+          { cat: 'hazard', tag: '밀폐공간', title: '폐수처리장·염색조 등 밀폐공간 측정장비 교정 및 3년 보존 양식 점검', detail: '안전보건규칙 제619조의2·제641조: 측정장비 지급·교정 상태, 측정결과 3년 기록철, 작업 전 숙지확인서 양식 점검.' }
+        ]
+      },
+      {
+        m: 5, name: '5월', badge: '폭염 사전대비',
+        tasks: [
+          { cat: 'hazard', tag: '폭염 대비', title: '하절기 폭염작업 사전 준비 (온·습도계 비치 · 냉방설비 점검)', detail: '안전보건규칙 제560·562조: 염색·정련·건조·텐터 공정 온·습도계 상시 비치, 국소냉방·송풍기·보냉장구·제빙기·식염포도당 점검.' },
+          { cat: 'health', tag: '건강진단', title: '상반기 특수건강진단(야간·소음·분진·화학물질) 대상자 확정 및 안내', detail: '배치전검진 면제(주기 12개월 이상 유해인자 12개월 내) 대상 확인 및 검진 일정 공지.' },
+          { cat: 'admin', tag: '근골격계', title: '근골격계 부담작업(원단 운반·권취 등) 유해요인조사 주기 점검', detail: '3년 정기조사 도래 여부 또는 설비·작업 변경에 따른 수시조사 필요 여부 확인.' }
+        ]
+      },
+      {
+        m: 6, name: '6월', badge: '폭염 가동·2Q',
+        tasks: [
+          { cat: 'hazard', tag: '폭염 교육', title: '폭염작업 전 건강장해 증상·예방·응급조치 사전 주지 교육', detail: '안전보건규칙 제562조제2항제2호: 폭염작업 시작 전 근로자에게 열사병 증상, 휴식 기준(33℃ 2시간/20분), 119 신고 요령 교육.' },
+          { cat: 'admin', tag: '분기 정기', title: '2분기 산업안전보건위원회 개최', detail: '상반기 작업환경측정 결과 보고, 하절기 폭염대응 계획 및 명예산업안전감독관 활동 사항 논의.' },
+          { cat: 'health', tag: '측정 후속', title: '상반기 작업환경측정 결과 제출 및 노출기준 초과 공정 개선', detail: '소음 85dB·90dB 초과 시 청력보존프로그램, 분진·유기용제 초과 시 공학적 개선 및 호흡기보호프로그램 이행.' }
+        ]
+      },
+      {
+        m: 7, name: '7월', badge: '폭염 집중관리',
+        tasks: [
+          { cat: 'hazard', tag: '일일 기록', title: '폭염작업(31℃↑) 조치 및 33℃↑ 매 2시간 20분 휴식 이행·일일 기록', detail: '일자별 체감온도 및 조치사항을 빠짐없이 기록(12.31.까지 보관). 33℃ 이상 시 휴식 또는 개인 냉방/보냉장구 착용 확인.' },
+          { cat: 'hazard', tag: '밀폐 특별점검', title: '하절기 폐수처리장·집수조 황화수소 질식예방 특별점검', detail: '기온 상승 시 부패·유해가스 급증. 측정장비 지급·사전측정·3년 기록·감시인 배치(119 신고체계) 현장 불시 점검.' },
+          { cat: 'health', tag: '건강상담', title: '고혈압·당뇨 등 온열질환 고위험군(뇌심혈관 취약자) 집중 상담', detail: '건강진단 결과 기반 폭염·고열공정 배치 근로자 혈압 체크 및 응급대응 체계 확인.' }
+        ]
+      },
+      {
+        m: 8, name: '8월', badge: '폭염 피크·검진',
+        tasks: [
+          { cat: 'hazard', tag: '폭염 피크', title: '혹서기 체감온도 33℃ 이상 집중 모니터링 및 휴게시설 점검', detail: '휴게시설 냉방·식수·소금 비치 상태 점검. 열사병 의심 증상 발생 시 119 즉시 신고 및 작업중지 이행.' },
+          { cat: 'health', tag: '건강진단', title: '일반·특수건강진단 실시 및 미수검자 독려', detail: '교대제·외국인근로자 포함 수검률 관리 및 문진표 다국어 안내 지원.' },
+          { cat: 'admin', tag: '감독 대비', title: '노동감독관 정기·기획감독 대비 서류철 중간 점검', detail: '명예산업안전감독관 감독 참여 절차(2026.8.1. 시행) 및 위험성평가·밀폐·폭염 기록 구비 상태 점검.' }
+        ]
+      },
+      {
+        m: 9, name: '9월', badge: '3분기 산보위',
+        tasks: [
+          { cat: 'admin', tag: '분기 정기', title: '3분기 산업안전보건위원회 개최', detail: '하절기 폭염조치 실적 점검, 하반기 작업환경측정·건강진단 진행현황 및 정기 위험성평가 일정 공유.' },
+          { cat: 'health', tag: '하반기 준비', title: '하반기 작업환경측정 예비조사 및 일정 확정', detail: '상반기 측정일로부터 6개월 주기(연 2회) 준수. 공정 변경·신규 염료 도입 여부 반영.' },
+          { cat: 'hazard', tag: '폭염 마무리', title: '늦더위 폭염작업 지속 관리 및 일일 체감온도 기록 취합 점검', detail: '체감온도 31℃ 이상 발생일 누락 기록 보완 및 보관철 정리.' }
+        ]
+      },
+      {
+        m: 10, name: '10월', badge: '하반기 측정',
+        tasks: [
+          { cat: 'health', tag: '하반기 실시', title: '하반기 작업환경측정 실시', detail: '소음·분진·화학물질 측정 입회. 상반기 노출기준 초과 공정 개선 효과 검증.' },
+          { cat: 'amendment', tag: '실시 전 공유', title: '2027년 정기 위험성평가 실시 일정 사전 공유 및 순회점검 실시', detail: '법 제36조·시행규칙 제37조의2~3: 실시 전 일정 공지, 근로자 순회점검 참여 및 근로자대표 요구 시 참여 보장.' },
+          { cat: 'health', tag: '사후관리', title: '건강진단 결과 통보 및 유소견자(D1·D2·C1·CN) 사후관리 상담', detail: '작업전환·근로시간 단축·추적검사·보호구 착용 지도 등 의사 소견 이행 및 기록 보관.' }
+        ]
+      },
+      {
+        m: 11, name: '11월', badge: '위험성평가 완료',
+        tasks: [
+          { cat: 'amendment', tag: '실시 후 공유', title: '정기 위험성평가 개선대책 수립·이행 및 근로자 공유·3년 보존', detail: '파악된 유해·위험요인, 위험성 결정, 개선대책 및 이행 결과를 교육·게시·TBM 등으로 공유하고 증빙 포함 3년 보존철 편철.' },
+          { cat: 'health', tag: '측정 보고', title: '하반기 작업환경측정 결과 노동관서 제출 및 근로자 설명회', detail: '측정 결과 게시·설명 및 보호구·환기설비 개선사항 반영.' },
+          { cat: 'hazard', tag: '동절기 준비', title: '동절기 한파·화재폭발·질식 예방 점검', detail: '보일러·건조기 화재예방(성능인증 용접방화포 확인), 동절기 환기 부족으로 인한 유기용제·일산화탄소 중독 예방 점검.' }
+        ]
+      },
+      {
+        m: 12, name: '12월', badge: '연간 결산·보관',
+        tasks: [
+          { cat: 'admin', tag: '분기 정기', title: '4분기 산업안전보건위원회 개최 및 2027년 보건관리 실적 결산', detail: '연간 건강진단·작업환경측정·위험성평가·폭염/밀폐 점검 실적 보고 및 2028년 보건관리계획(안) 수립.' },
+          { cat: 'hazard', tag: '12/31 보관', title: '2027년 폭염작업 일자별 체감온도·조치 기록 최종 점검 (12.31. 보관 마감)', detail: '안전보건규칙 제562조제2항제3호 법정 보관기한(당해 연도 12월 31일) 충족 확인 및 차년도 개선사항 도출.' },
+          { cat: 'health', tag: '마감 점검', title: '연간 건강진단 수검 완료 확인 및 건강관리카드 안내 대상 최종 점검', detail: '미수검자 12월 내 완료 독려, 유해물질 장기 취급 퇴직 예정자 건강관리카드 안내.' },
+          { cat: 'amendment', tag: '500명 이상 시', title: '2028년 4월 안전보건 현황 공시 기초 데이터(실적·투자·산재) 사전 취합', detail: '500명 이상 해당 시 연말 결산 시점에 안전보건 투자액 및 활동실적 데이터 미리 정리.', only500: true }
+        ]
+      }
+    ];
+
+    const CHECKLIST_GROUPS = [
+      {
+        id: 'wk1',
+        title: '1단계 · 복직 1주차 (행정·자격 즉시 점검)',
+        badge: '긴급',
+        badgeClass: 'badge-error',
+        items: [
+          { id: 'c1', text: '보건관리자 재선임 보고 및 대체자 해임(또는 전문기관 위탁해지) 보고 14일 이내 제출 확인 (별지 제3호의2서식)', ref: '시행령 제20조·시행규칙 제11조 (2025.4.29)' },
+          { id: 'c2', text: '본인 보건관리자 보수교육(매 2년 기준 전후 6개월) 이수 기한 확인 및 교육 신청', ref: '시행규칙 제29조' },
+          { id: 'c3', text: '2026년 위험성평가 서류 점검: 근로자 순회점검 참여 증빙 · 근로자대표 참여 여부 · 실시 전/후 공유 증빙 · 3년 보존 확인', ref: '법 제36조·제175조 (과태료 2027.1.1)' },
+          { id: 'c4', text: '상시근로자 수 최종 확인(500명 미만 vs 500명 이상) → 500명 이상 시 4월 30일 안전보건 현황 공시 일정 등록', ref: '법 제10조의2 (2026.8.1)', only500: true }
+        ]
+      },
+      {
+        id: 'jan',
+        title: '2단계 · 2027년 1월 중 (채용·교육·신고 대응)',
+        badge: '1월 필수',
+        badgeClass: 'badge-warning',
+        items: [
+          { id: 'c5', text: '인사팀과 2027.1.8. 시행 외국인근로자 기초안전보건교육 채용 프로세스 연계 (이수증 확인 절차)', ref: '법 제31조의2 (2027.1.8 시행예정)' },
+          { id: 'c6', text: '정기·채용·관리감독자 안전보건교육 자료에 폭염·한파 응급조치 및 화재·폭발 대피 내용 반영 확인', ref: '시행규칙 별표 (2025.6.1)' },
+          { id: 'c7', text: '2027.1.28. 위반 신고자 포상금 제도 시행 대비 현장 기본수칙(MSDS 게시, 보호구 지급, 휴게시설) 자체 점검', ref: '법 제158조의2 (2027.1.28 시행예정)' },
+          { id: 'c8', text: '명예산업안전감독관 위촉 현황 및 노동감독관 감독 시 참여 절차 확인', ref: '법 제23조 (2026.8.1)' }
+        ]
+      },
+      {
+        id: 'q1',
+        title: '3단계 · 1분기 중 (섬유공정 검진·측정·밀폐·작업중지)',
+        badge: '1분기',
+        badgeClass: 'badge-info',
+        items: [
+          { id: 'c9', text: '2027년 상·하반기 작업환경측정 및 특수건강진단(소음·면분진·유기용제·야간 등) 기관 조기 계약', ref: '특검기관 전문의 기준 정비' },
+          { id: 'c10', text: '염색·방축·수지가공 공정 포름알데히드 등 화학물질 취급 이력 확인 (건강관리카드 신규 대상 확인)', ref: '시행규칙 (2025.6.1 / 2026.1.1)' },
+          { id: 'c11', text: '폐수처리장·염색조 등 밀폐공간 측정장비 지급 확인 및 측정결과 3년 보존 양식 · 숙지확인 교육표 구비', ref: '안전보건규칙 제619조의2·623·641조 (2025.12.1)' },
+          { id: 'c12', text: '2027.4.28. 작업중지 요구권 확대·보건조치 과징금 시행 대비 현장 작업중지 대응 매뉴얼 정비', ref: '법 제51·52·161조의2 (2027.4.28 시행예정)' }
+        ]
+      },
+      {
+        id: 'summer',
+        title: '4단계 · 5~6월 하절기 전 (폭염작업 체계 완성)',
+        badge: '하절기 전',
+        badgeClass: 'badge-success',
+        items: [
+          { id: 'c13', text: '염색·정련·텐터·건조 공정 온·습도계 상시 비치 및 체감온도(31℃/33℃) 일자별 기록 대장 세팅', ref: '안전보건규칙 제559·562조 (2025.7.17)' },
+          { id: 'c14', text: '체감온도 33℃ 이상 시 매 2시간 20분 휴식 운영안(또는 개인용 냉방/보냉장구 지급 계획) 및 119 신고 절차 수립', ref: '안전보건규칙 제560·562조' },
+          { id: 'c15', text: '폭염작업 전 전 근로자 대상 온열질환 증상·예방·응급조치 사전 주지 교육 실시', ref: '안전보건규칙 제562조제2항제2호' }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'osh_dashboard_2027_mobile_v1';
+    let state = {
+      headcount: 'under500',
+      activeTab: 'calendar',
+      selectedMonth: 1,
+      calFilter: 'all',
+      lawFilter: 'all',
+      lawSearch: '',
+      checked: {},
+      heatTemp: 33.0
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          headcount: state.headcount,
+          selectedMonth: state.selectedMonth,
+          checked: state.checked
+        }));
+      } catch (_) {}
+    }
+
+    function isExact500() { return state.headcount === 'exact500'; }
+
+    function visibleChecklistItems() {
+      const items = [];
+      CHECKLIST_GROUPS.forEach(g => {
+        g.items.forEach(it => { if (!it.only500 || isExact500()) items.push(it); });
+      });
+      return items;
+    }
+
+    function updateProgress() {
+      const items = visibleChecklistItems();
+      const done = items.filter(it => state.checked[it.id]).length;
+      const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${done} / ${items.length} 완료 (${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function updateThemeBtn() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('btn-theme').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function updateHeadcountUI() {
+      const btnU = document.getElementById('btn-under500');
+      const btnE = document.getElementById('btn-exact500');
+      const note = document.getElementById('headcount-note');
+      const q2 = document.getElementById('q2-disclosure-item');
+      const kpiEnacted = document.getElementById('kpi-enacted');
+
+      if (isExact500()) {
+        btnE.className = 'flex-1 sm:flex-none px-3 py-1.5 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer';
+        btnU.className = 'flex-1 sm:flex-none px-3 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer';
+        note.textContent = '※ 상시근로자 500명 이상 → 매년 4월 30일 안전보건 현황 공시 의무 포함';
+        q2.classList.remove('hidden');
+        kpiEnacted.textContent = '7건';
+      } else {
+        btnU.className = 'flex-1 sm:flex-none px-3 py-1.5 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer';
+        btnE.className = 'flex-1 sm:flex-none px-3 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer';
+        note.textContent = '※ 상시근로자 500명 미만 → 안전보건 현황 공시(500명 이상) 법적 의무 제외';
+        q2.classList.add('hidden');
+        kpiEnacted.textContent = '6건';
+      }
+      updateProgress();
+      renderCalendar(false);
+      renderAmendments();
+      renderChecklist();
+    }
+
+    const CAT_LABELS = {
+      amendment: { label: '개정·신규의무', cls: 'badge-error' },
+      health: { label: '건강진단·측정', cls: 'badge-info' },
+      hazard: { label: '폭염·밀폐·유해물질', cls: 'badge-warning' },
+      admin: { label: '교육·산보위·행정', cls: 'badge-muted' }
+    };
+
+    function getFilteredMonthTasks(monthObj) {
+      return monthObj.tasks.filter(t => {
+        if (t.only500 && !isExact500()) return false;
+        if (state.calFilter !== 'all' && t.cat !== state.calFilter) return false;
+        return true;
+      });
+    }
+
+    function renderCalendar(scrollOnMobile) {
+      document.querySelectorAll('.cal-filter').forEach(btn => {
+        const active = btn.dataset.cat === state.calFilter;
+        btn.className = active
+          ? 'cal-filter px-2.5 py-1 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer'
+          : 'cal-filter px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-medium hover:text-[var(--foreground)] cursor-pointer';
+      });
+
+      const grid = document.getElementById('month-grid');
+      grid.innerHTML = MONTHS.map(mo => {
+        const tasks = getFilteredMonthTasks(mo);
+        const active = mo.m === state.selectedMonth;
+        const hasAmendment = tasks.some(t => t.cat === 'amendment');
+        const preview = tasks.slice(0, 2).map(t => `<li class="truncate">${t.title}</li>`).join('');
+        return `
+          <button type="button" data-month="${mo.m}" data-active="${active}"
+            class="month-card text-left bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1.5 hover:border-[var(--primary)] transition cursor-pointer min-w-0 shadow-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-sm font-bold">${mo.name}</span>
+              <span class="${hasAmendment ? 'badge-error' : 'badge-muted'} px-2 py-0.5 rounded-full text-xs font-medium truncate max-w-[105px]">
+                ${mo.badge}
+              </span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] font-medium">${tasks.length}개 업무</div>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-3.5 min-h-[2.25rem]">
+              ${preview || '<li class="list-none -ml-3.5 opacity-60">해당 필터 항목 없음</li>'}
+            </ul>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.month-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.selectedMonth = Number(card.dataset.month);
+          saveState();
+          renderCalendar(true);
+        });
+      });
+
+      const mo = MONTHS.find(x => x.m === state.selectedMonth) || MONTHS[0];
+      const tasks = getFilteredMonthTasks(mo);
+      const detail = document.getElementById('month-detail');
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div class="flex items-center gap-2">
+            <h3 class="text-base sm:text-lg font-bold">2027년 ${mo.name} 상세 업무</h3>
+            <span class="badge-info px-2.5 py-0.5 rounded-full text-xs font-medium">${mo.badge}</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button id="prev-month" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">← 이전</button>
+            <button id="next-month" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer">다음 →</button>
+          </div>
+        </div>
+        ${tasks.length === 0
+          ? `<p class="text-xs text-[var(--muted-foreground)] py-4 text-center">선택한 카테고리에 해당하는 ${mo.name} 업무가 없습니다.</p>`
+          : `<div class="space-y-2.5">
+              ${tasks.map(t => {
+                const c = CAT_LABELS[t.cat];
+                return `
+                  <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3.5 space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="${c.cls} px-2 py-0.5 rounded-full text-xs font-medium">${c.label}</span>
+                      <span class="badge-muted px-2 py-0.5 rounded-full text-xs font-mono">${t.tag}</span>
+                    </div>
+                    <div class="text-sm font-semibold leading-snug">${t.title}</div>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${t.detail}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>`
+        }
+      `;
+
+      document.getElementById('prev-month').addEventListener('click', () => {
+        state.selectedMonth = state.selectedMonth === 1 ? 12 : state.selectedMonth - 1;
+        saveState();
+        renderCalendar(false);
+      });
+      document.getElementById('next-month').addEventListener('click', () => {
+        state.selectedMonth = state.selectedMonth === 12 ? 1 : state.selectedMonth + 1;
+        saveState();
+        renderCalendar(false);
+      });
+
+      if (scrollOnMobile && window.innerWidth < 768) {
+        detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderAmendments() {
+      document.querySelectorAll('.law-filter').forEach(btn => {
+        const active = btn.dataset.status === state.lawFilter;
+        btn.className = active
+          ? 'law-filter px-3 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer'
+          : 'law-filter px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-medium hover:text-[var(--foreground)] cursor-pointer';
+      });
+
+      const q = state.lawSearch.trim().toLowerCase();
+      const filtered = AMENDMENTS.filter(a => {
+        if (state.lawFilter === 'enacted' && a.status !== 'enacted') return false;
+        if (state.lawFilter === 'upcoming' && a.status !== 'upcoming') return false;
+        if (state.lawFilter === 'textile' && !a.textile) return false;
+        if (q) {
+          const hay = (a.title + ' ' + a.law + ' ' + a.summary + ' ' + a.beforeAfter + ' ' + a.tip).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById('amendments-list');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-xl p-8 text-center text-xs text-[var(--muted-foreground)]">검색 조건에 맞는 개정사항이 없습니다.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(a => {
+        const isDisclosureExcluded = a.id === 'law-disclosure' && !isExact500();
+        const statusBadge = a.status === 'enacted'
+          ? `<span class="badge-success px-2 py-0.5 rounded-full text-xs font-medium">시행 중 · ${a.date}</span>`
+          : `<span class="badge-warning px-2 py-0.5 rounded-full text-xs font-medium">시행 예정 · ${a.date}</span>`;
+        return `
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 flex flex-col justify-between shadow-sm ${isDisclosureExcluded ? 'opacity-70' : ''}">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${statusBadge}
+                ${a.textile ? '<span class="badge-info px-2 py-0.5 rounded-full text-xs font-medium">섬유제조 핵심</span>' : ''}
+                ${isDisclosureExcluded ? '<span class="badge-muted px-2 py-0.5 rounded-full text-xs font-medium">500명 미만 제외</span>' : ''}
+              </div>
+              <h3 class="text-sm sm:text-base font-bold leading-snug">${a.title}</h3>
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">${a.law}</div>
+              <p class="text-xs sm:text-sm leading-relaxed">${a.summary}</p>
+              <div class="rounded-lg bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-1.5 text-xs leading-relaxed">
+                <div><span class="font-semibold text-[var(--foreground)]">구 → 신 변화:</span> <span class="text-[var(--muted-foreground)]">${a.beforeAfter}</span></div>
+                <div><span class="font-semibold text-[var(--error)]">제재/과태료:</span> <span class="text-[var(--muted-foreground)]">${a.penalty}</span></div>
+              </div>
+            </div>
+            <div class="surface-tint rounded-lg border border-[var(--card-border)] p-2.5 text-xs leading-relaxed">
+              <span class="font-semibold text-[var(--primary)]">섬유제조 실무 팁:</span>
+              <span class="text-[var(--foreground)]">${a.tip}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderHeatChecker() {
+      const t = Number(state.heatTemp);
+      const disp = document.getElementById('heat-temp-display');
+      const res = document.getElementById('heat-result');
+      disp.textContent = `${t.toFixed(1)}℃`;
+
+      if (t >= 33) {
+        disp.className = 'text-2xl font-bold font-mono tabular-nums text-[var(--error)]';
+        res.className = 'rounded-lg border p-4 space-y-2 text-xs sm:text-sm surface-err border-[var(--error)]';
+        res.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-error px-2.5 py-0.5 rounded-full text-xs font-bold">폭염특보 기준 (체감온도 33℃ 이상)</span>
+            <span class="font-bold">매 2시간 이내 20분 이상 휴식 의무</span>
+          </div>
+          <ul class="list-disc pl-4 space-y-1 text-xs leading-relaxed">
+            <li><strong>안전보건규칙 제560조제3항</strong>: 매 2시간 이내에 <strong>20분 이상 휴식</strong>을 반드시 부여해야 합니다. (작업 성질상 매우 곤란해 개인용 냉방·통풍장치 지급·가동 또는 개인용 보냉장구 지급·착용 등 체온상승 억제 조치 시 예외)</li>
+            <li><strong>일일 기록·보관</strong>: 측정한 체감온도와 조치사항을 일자별로 기록해 <strong>해당 연도 12월 31일까지 보관</strong>합니다.</li>
+            <li><strong>응급 대응</strong>: 열사병 등 건강장해 발생·의심 시 <strong>관할 소방관서(119)에 지체 없이 신고</strong>하고 소금·음료수를 충분히 비치합니다.</li>
+          </ul>
+        `;
+      } else if (t >= 31) {
+        disp.className = 'text-2xl font-bold font-mono tabular-nums text-[var(--warning)]';
+        res.className = 'rounded-lg border p-4 space-y-2 text-xs sm:text-sm surface-warn border-[var(--warning)]';
+        res.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-warning px-2.5 py-0.5 rounded-full text-xs font-bold">폭염작업 해당 (체감온도 31℃ 이상 ~ 33℃ 미만)</span>
+            <span class="font-bold">냉방·시간조정·휴식 및 일일 기록 의무</span>
+          </div>
+          <ul class="list-disc pl-4 space-y-1 text-xs leading-relaxed">
+            <li><strong>안전보건규칙 제560조제2항</strong>: ① 냉방·통풍 등 온도·습도 조절장치 설치·가동, ② 작업시간대 조정, ③ 적절한 휴식시간 부여 중 하나 이상 조치 (①·② 조치 후에도 31℃ 이상 폭염작업이면 ③ 휴식 필수)</li>
+            <li><strong>현장 비치·주지·기록</strong>: 온·습도계 상시 비치, 작업 전 예방·응급조치 사전 주지, 일자별 체감온도·조치사항 기록(12.31.까지 보관)</li>
+            <li><strong>염색·건조 공정 팁</strong>: 습도가 높아 체감온도가 33℃를 넘기 쉬우므로 오전·오후 주기적 재측정을 권장합니다.</li>
+          </ul>
+        `;
+      } else {
+        disp.className = 'text-2xl font-bold font-mono tabular-nums text-[var(--success)]';
+        res.className = 'rounded-lg border p-4 space-y-2 text-xs sm:text-sm surface-ok border-[var(--success)]';
+        res.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge-success px-2.5 py-0.5 rounded-full text-xs font-bold">체감온도 31℃ 미만 (일반 관리 단계)</span>
+            <span class="font-bold">폭염작업 기준 미만 · 사전 예방 점검 유지</span>
+          </div>
+          <ul class="list-disc pl-4 space-y-1 text-xs leading-relaxed">
+            <li>폭염작업(체감온도 31℃ 이상) 기준 미만이나, 염색·정련·건조 등 <strong>고열·다습 작업</strong>에 해당하는 경우 안전보건규칙 제559·562·566조에 따른 고열장해 예방조치는 상시 적용됩니다.</li>
+            <li>폭염작업이 예상되는 장소에는 온·습도계를 상시 비치해 31℃ 도달 여부를 모니터링하세요.</li>
+          </ul>
+        `;
+      }
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-groups');
+      container.innerHTML = CHECKLIST_GROUPS.map(g => {
+        const items = g.items.filter(it => !it.only500 || isExact500());
+        const doneCount = items.filter(it => state.checked[it.id]).length;
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+              <div class="flex items-center gap-2">
+                <span class="${g.badgeClass} px-2 py-0.5 rounded-full text-xs font-semibold">${g.badge}</span>
+                <h3 class="text-sm font-bold">${g.title}</h3>
+              </div>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${doneCount} / ${items.length}</span>
+            </div>
+            <div class="space-y-2">
+              ${items.map(it => {
+                const isDone = !!state.checked[it.id];
+                return `
+                  <label class="flex items-start gap-3 p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">
+                    <input type="checkbox" data-cid="${it.id}" ${isDone ? 'checked' : ''}
+                      class="chk-item mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0 cursor-pointer" />
+                    <div class="space-y-0.5 min-w-0">
+                      <div class="text-xs sm:text-sm font-medium leading-snug ${isDone ? 'line-through text-[var(--muted-foreground)]' : ''}">${it.text}</div>
+                      <div class="text-xs font-mono text-[var(--muted-foreground)]">${it.ref}</div>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.chk-item').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.checked[cb.dataset.cid] = cb.checked;
+          saveState();
+          updateProgress();
+          renderChecklist();
+        });
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === tabName));
+      });
+      ['calendar', 'amendments', 'textile', 'checklist'].forEach(t => {
+        const el = document.getElementById(`panel-${t}`);
+        if (t === tabName) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('btn-under500').addEventListener('click', () => {
+      state.headcount = 'under500'; saveState(); updateHeadcountUI();
+    });
+    document.getElementById('btn-exact500').addEventListener('click', () => {
+      state.headcount = 'exact500'; saveState(); updateHeadcountUI();
+    });
+    document.querySelectorAll('.cal-filter').forEach(btn => {
+      btn.addEventListener('click', () => { state.calFilter = btn.dataset.cat; renderCalendar(false); });
+    });
+    document.querySelectorAll('.law-filter').forEach(btn => {
+      btn.addEventListener('click', () => { state.lawFilter = btn.dataset.status; renderAmendments(); });
+    });
+    document.getElementById('law-search').addEventListener('input', (e) => {
+      state.lawSearch = e.target.value; renderAmendments();
+    });
+    document.getElementById('heat-slider').addEventListener('input', (e) => {
+      state.heatTemp = Number(e.target.value); renderHeatChecker();
+    });
+    document.getElementById('btn-reset-checklist').addEventListener('click', () => {
+      state.checked = {}; saveState(); updateProgress(); renderChecklist();
+    });
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('osh_theme_2027', isDark ? 'dark' : 'light'); } catch (_) {}
+      updateThemeBtn();
+    });
+    document.getElementById('btn-share').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-share');
+      const shareData = {
+        title: '2027 섬유제조업 보건관리자 복직 대시보드',
+        text: '2025~2027 산업안전보건법 개정사항 및 연간업무 캘린더 대시보드',
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          return;
+        }
+        await navigator.clipboard.writeText(window.location.href);
+        btn.textContent = '✅ 링크 복사됨';
+        setTimeout(() => { btn.textContent = '🔗 공유'; }, 1800);
+      } catch (_) {}
+    });
+    document.getElementById('btn-copy-checklist').addEventListener('click', async () => {
+      const lines = ['[2027 섬유제조업 보건관리자 복직 체크리스트]'];
+      CHECKLIST_GROUPS.forEach(g => {
+        lines.push('\n' + g.title);
+        g.items.filter(it => !it.only500 || isExact500()).forEach(it => {
+          lines.push(`${state.checked[it.id] ? '[x]' : '[ ]'} ${it.text} (${it.ref})`);
+        });
+      });
+      const btn = document.getElementById('btn-copy-checklist');
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        btn.textContent = '✅ 복사 완료!';
+        setTimeout(() => { btn.textContent = '📋 진행현황 복사'; }, 1800);
+      } catch (_) {
+        btn.textContent = '복사 미지원 환경';
+        setTimeout(() => { btn.textContent = '📋 진행현황 복사'; }, 1800);
+      }
+    });
+
+    updateThemeBtn();
+    updateHeadcountUI();
+    renderHeatChecker();
+    switchTab('calendar');
+  </script>
+</body>
+</html>
